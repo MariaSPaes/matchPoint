@@ -2,197 +2,318 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="A história do TCC MatchPoint: nossa motivação, equipe, processo, protótipo, desenvolvimento e documentação.">
-  <meta name="theme-color" content="#071b2d">
+  <meta name="theme-color" content="#061a30">
   <title>MatchPoint TCC — Apresentação do projeto</title>
   <link rel="icon" type="image/png" href="assets/icone.png">
   <link rel="apple-touch-icon" href="assets/icone.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="../assets/fonts/griffiths/files/Griffiths.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" as="image" href="assets/hotsite-banner-960.webp" media="(max-width: 700px)">
+  <link rel="preload" as="image" href="assets/hotsite-banner.webp" media="(min-width: 701px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/fontawesome.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/solid.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/brands.min.css">
-  <link rel="stylesheet" href="style.css?v=48">
-  <script src="script.js?v=8" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/fontawesome.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/solid.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/brands.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../shared/mp.css?v=60">
+  <link rel="stylesheet" href="style.css?v=60">
+  <script src="../shared/mp.js?v=60" defer></script>
+  <script src="script.js?v=60" defer></script>
 </head>
-<body class="is-loading">
-  <div class="site-loader" aria-label="Carregando MatchPoint" role="status">
-    <div class="loader-court" aria-hidden="true"><span class="loader-ball"></span><i></i></div>
-    <strong>Match<span>Point</span></strong>
-    <p>Da pesquisa ao próximo ponto</p>
-    <div class="loader-progress" aria-hidden="true"><i></i></div>
+<body>
+  <!-- Transição de entrada -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro-panel intro-lime"></div>
+    <div class="intro-panel intro-navy">
+      <svg class="intro-court" viewBox="0 0 1000 300" preserveAspectRatio="none">
+        <path pathLength="1" d="M120 300 L330 20 L670 20 L880 300"/>
+        <path pathLength="1" d="M60 300 L300 0 M940 300 L700 0"/>
+        <path pathLength="1" d="M230 160 L770 160"/>
+        <path pathLength="1" d="M500 20 L500 300"/>
+      </svg>
+      <div class="intro-mark">
+        <div class="intro-ball-wrap"><span class="ball intro-ball"></span></div>
+        <span class="intro-shadow"></span>
+        <strong class="intro-word">Match <span>Point</span></strong>
+        <small class="intro-tag">Da pesquisa ao próximo ponto</small>
+      </div>
+      <div class="intro-bar"><i></i></div>
+    </div>
   </div>
+
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <div class="header-inner container">
-      <a class="site-logo" href="#inicio" aria-label="MatchPoint TCC, início">
-        <img src="assets/logoCompleta.png" alt="" width="300" height="211">
+    <div class="nav-shell">
+      <a class="brand" href="#inicio" aria-label="MatchPoint TCC, início">
+        <img src="assets/logoCompleta.webp" alt="" width="300" height="211">
       </a>
       <nav class="desktop-nav" aria-label="Navegação principal">
         <a href="#visao-geral">Nossa história</a>
-        <a href="#projeto">O projeto</a>
         <a href="#equipe">Quem fez</a>
+        <a href="#projeto">O projeto</a>
+        <a href="#processo">Processo</a>
         <a href="#documento">Documento</a>
       </nav>
-      <a class="header-link" href="../index.html">Ver o aplicativo <span aria-hidden="true">↗</span></a>
-      <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      <a class="button header-cta" href="../">Ver o aplicativo <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel" aria-hidden="true">
-      <a href="#visao-geral">Nossa história</a>
-      <a href="#projeto">O projeto</a>
-      <a href="#equipe">Quem fez</a>
-      <a href="#documento">Documento</a>
-      <a class="button" href="../index.html">Ver landing page</a>
-    </nav>
+    <span class="progress" aria-hidden="true"></span>
   </header>
 
-  <main id="conteudo">
-    <section class="tcc-hero" id="inicio" aria-labelledby="hero-title">
-      <img class="hero-background" src="assets/hotsite-banner.png?v=2" alt="Atletas de tênis reunidos em uma composição esportiva sobre uma quadra" width="1819" height="865" fetchpriority="high">
-      <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="mnav" id="mobile-menu" hidden>
+    <nav aria-label="Navegação móvel">
+      <ol>
+        <li><a href="#visao-geral"><small>01</small>Nossa história</a></li>
+        <li><a href="#equipe"><small>02</small>Quem fez</a></li>
+        <li><a href="#projeto"><small>03</small>O projeto</a></li>
+        <li><a href="#processo"><small>04</small>Como trabalhamos</a></li>
+        <li><a href="#telas"><small>05</small>Telas do app</a></li>
+        <li><a href="#documento"><small>06</small>Documentação</a></li>
+      </ol>
+    </nav>
+    <div class="mnav-foot">
+      <a class="button button-lg" href="../">Ver a landing page <span class="arrow" aria-hidden="true">↗</span></a>
+      <p>Trabalho de Conclusão de Curso · TDS2 · SENAI</p>
+    </div>
+    <span class="ball mnav-ball" aria-hidden="true"></span>
+  </div>
 
-      <div class="container hero-content">
-        <div class="hero-copy reveal shown">
-          <span class="eyebrow light"><i></i> Nosso Trabalho de Conclusão de Curso · TDS2</span>
-          <h1 id="hero-title">MatchPoint.<br><em>O projeto por trás da plataforma.</em></h1>
-          <p>Este é o registro de como cinco estudantes transformaram um problema percebido no esporte em pesquisa, regras, protótipos, código e documentação.</p>
-          <div class="hero-actions">
-            <a class="button" href="#visao-geral">Conhecer nossa história <span aria-hidden="true">↓</span></a>
-            <a class="text-link light-link" href="#documento"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Acessar documento</a>
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero on-dark" id="inicio" data-hero data-progress="exit" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/hotsite-banner-960.webp">
+          <img src="assets/hotsite-banner.webp" alt="" width="1819" height="865" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <span class="eyebrow" data-reveal="fade" style="--d:80ms">Trabalho de Conclusão de Curso · TDS2</span>
+          <h1 id="hero-title" data-split style="--d:150ms"><em>MatchPoint.</em> <span class="h1-sub">O projeto por trás da plataforma.</span></h1>
+          <p class="lead" data-reveal style="--d:850ms">Este é o registro de como cinco estudantes transformaram um problema percebido no esporte em pesquisa, regras, protótipos, código e documentação.</p>
+          <div class="hero-actions" data-reveal style="--d:1000ms">
+            <a class="button button-lg" href="#visao-geral">Conhecer nossa história <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="button button-ghost button-lg" href="/docs/matchpoint-documentacao-tcc-2026.pdf" download="MatchPoint-Documentacao-TCC-2026.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Baixar documentação</a>
+            <a class="button button-ghost button-lg" href="/download/MatchPoint.apk" download="MatchPoint.apk"><i class="fa-brands fa-android" aria-hidden="true"></i> Baixar o app (APK)</a>
           </div>
         </div>
-
       </div>
 
-      <div class="container hero-meta" aria-hidden="true">
-        <span>Desenvolvimento de Sistemas</span><span>Projeto acadêmico · 2026</span><span>Pesquisa · Design · Desenvolvimento</span>
+      <div class="container scoreboard-wrap">
+        <div class="scoreboard" data-reveal="blur" style="--d:1150ms" aria-label="O TCC em números">
+          <div class="sb-team"><span class="ball" aria-hidden="true"></span><div><b>MatchPoint</b><small>TCC · 2026</small></div></div>
+          <div class="sb-cell"><small>Integrantes</small><b><span data-count="5" data-manual>0</span></b></div>
+          <div class="sb-cell"><small>Requisitos</small><b><span data-count="30" data-manual>0</span></b></div>
+          <div class="sb-cell"><small>Perfis</small><b><span data-count="5" data-manual>0</span></b></div>
+          <div class="sb-cell"><small>Páginas</small><b><span data-count="123" data-manual>0</span></b></div>
+          <div class="sb-cell sb-status"><small>Situação</small><b><i aria-hidden="true"></i> Match point</b></div>
+        </div>
       </div>
     </section>
 
+    <!-- capítulos -->
     <nav class="chapter-nav" aria-label="Capítulos da apresentação">
       <div class="container chapter-inner">
-        <span>Apresentação</span>
         <a href="#visao-geral"><b>01</b> Por que começamos</a>
         <a href="#equipe"><b>02</b> Quem fez</a>
         <a href="#projeto"><b>03</b> O projeto</a>
         <a href="#processo"><b>04</b> Como trabalhamos</a>
-        <a href="#documento"><b>05</b> Documentação</a>
+        <a href="#telas"><b>05</b> Telas</a>
+        <a href="#viabilidade"><b>06</b> Viabilidade</a>
+        <a href="#documento"><b>07</b> Documentação</a>
       </div>
     </nav>
 
+    <!-- 01 MOTIVAÇÃO -->
     <section class="overview section" id="visao-geral" aria-labelledby="overview-title">
-      <div class="container section-heading overview-heading reveal">
-        <span class="section-number">01 / Nossa motivação</span>
-        <div><span class="eyebrow"><i></i> Por que escolhemos este tema</span><h2 id="overview-title">Como surgiu <em>o MatchPoint.</em></h2></div>
-      </div>
-      <div class="container overview-grid mobile-carousel" data-carousel-label="Visão geral do projeto">
-        <article class="overview-card reveal"><span>O que percebemos</span><h3>Muitas oportunidades circulam apenas em redes e contatos já estabelecidos.</h3><p>Isso pode afastar atletas que têm potencial, mas pouco acesso a treinadores, instituições e processos seletivos.</p></article>
-        <article class="overview-card highlight reveal"><span>O que decidimos investigar</span><h3>Se a tecnologia poderia tornar esse caminho mais claro e organizado.</h3><p>Em vez de prometer resolver todo o cenário esportivo, delimitamos uma jornada possível de pesquisar, projetar e demonstrar.</p></article>
-        <article class="overview-card reveal"><span>O que construímos</span><h3>Um projeto acadêmico completo, da ideia à validação.</h3><p>Reunimos requisitos, regras de negócio, identidade visual, 38 telas, protótipo navegável, estrutura web, banco de dados, testes e documentação.</p></article>
-      </div>
-    </section>
-
-    <section class="team-section section" id="equipe" aria-labelledby="team-title">
       <div class="container">
-        <div class="team-heading reveal">
-          <span class="section-number">02 / Nossa equipe</span>
-          <div><span class="eyebrow"><i></i> Quem fez o MatchPoint</span><h2 id="team-title">Um projeto coletivo. <em>Contribuições que se complementam.</em></h2></div>
+        <div class="chapter-head">
+          <span class="chapter-number" data-reveal="fade">01</span>
+          <div><span class="eyebrow" data-reveal>Por que escolhemos este tema</span><h2 id="overview-title" data-split>Como surgiu <em>o MatchPoint.</em></h2></div>
         </div>
+        <div class="overview-grid rail" data-stagger data-label="Visão geral do projeto">
+          <article class="overview-card" data-glow><span class="card-kicker"><i class="fa-solid fa-eye" aria-hidden="true"></i> O que percebemos</span><h3>Muitas oportunidades circulam apenas em redes e contatos já estabelecidos.</h3><p>Isso pode afastar atletas que têm potencial, mas pouco acesso a treinadores, instituições e processos seletivos.</p></article>
+          <article class="overview-card is-highlight" data-glow><span class="card-kicker"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> O que decidimos investigar</span><h3>Se a tecnologia poderia tornar esse caminho mais claro e organizado.</h3><p>Em vez de prometer resolver todo o cenário esportivo, delimitamos uma jornada possível de pesquisar, projetar e demonstrar.</p></article>
+          <article class="overview-card" data-glow><span class="card-kicker"><i class="fa-solid fa-trophy" aria-hidden="true"></i> O que construímos</span><h3>Um projeto acadêmico completo, da ideia à validação.</h3><p>Reunimos 30 requisitos funcionais, regras de negócio, identidade visual, protótipo navegável no Figma, app em React Native com Firebase, landing page, hotsite, testes e documentação.</p></article>
+        </div>
+      </div>
+    </section>
 
-        <figure class="team-photo reveal">
-          <img src="assets/foto-equipe-nova.png" alt="Os cinco integrantes da equipe MatchPoint reunidos em uma quadra de tênis" width="1680" height="933">
-          <figcaption>Trabalho de Conclusão de Curso · TDS2</figcaption>
+    <!-- 02 EQUIPE -->
+    <section class="team section on-dark" id="equipe" aria-labelledby="team-title">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number" data-reveal="fade">02</span>
+          <div><span class="eyebrow" data-reveal>Quem fez o MatchPoint</span><h2 id="team-title" data-split>Um projeto coletivo. <em>Contribuições que se complementam.</em></h2></div>
+        </div>
+        <figure class="team-photo" data-reveal="clip">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/foto-equipe-nova-960.webp">
+            <img src="assets/foto-equipe-nova.webp" alt="Os cinco integrantes da equipe MatchPoint reunidos em uma quadra de tênis" width="1672" height="941" loading="lazy" decoding="async" data-speed="0.06">
+          </picture>
+          <figcaption><span class="ball" aria-hidden="true"></span> Trabalho de Conclusão de Curso · TDS2</figcaption>
         </figure>
-
-        <div class="team-intro reveal"><span class="content-label">Como trabalhamos</span><p>Todos nós participamos de todas as etapas do MatchPoint: pesquisa, planejamento, criação das telas, ligação dos fluxos, desenvolvimento das funcionalidades, testes e documentação. Os cartões abaixo mostram apenas os pontos em que cada integrante teve maior participação, mas o projeto inteiro foi construído pelos cinco.</p></div>
-
-        <div class="member-grid mobile-carousel" data-carousel-label="Integrantes da equipe">
-          <article class="member-card reveal"><div class="member-head"><span>01</span><div><h3>Renato José de Andrade Pereira</h3><small>Dados, integrações e funcionalidades</small></div></div><p>Participou de todas as etapas do projeto e teve maior atuação na estrutura dos dados e nas funcionalidades internas que conectam os diferentes perfis do sistema.</p><ul><li>Modelou entidades, relacionamentos, tabelas e dados de teste no MySQL.</li><li>Implementou cadastro, login, sessões, perfis de acesso, oportunidades e candidaturas.</li><li>Desenvolveu avaliações, documentos, pareceres, notificações, denúncias, verificações e área administrativa.</li></ul></article>
-          <article class="member-card reveal"><div class="member-head"><span>02</span><div><h3>Maria Eduarda Souza Paes</h3><small>Experiência, funcionalidades e integrações finais</small></div></div><p>Participou de todas as etapas do projeto e teve maior atuação na experiência visual, no desenvolvimento de funcionalidades e nas integrações finais que consolidaram os fluxos do aplicativo.</p><ul><li>Desenvolveu a identidade, os componentes e as telas de atleta, treinador, instituição e administração.</li><li>Implementou funcionalidades, conectou fluxos e realizou as integrações finais entre as interfaces e a lógica do app.</li><li>Construiu o protótipo navegável, desenvolveu o hotsite e colaborou nos testes, na documentação e na apresentação final.</li></ul></article>
-          <article class="member-card reveal"><div class="member-head"><span>03</span><div><h3>Lucas Robson Pedroso de Carvalho</h3><small>Planejamento e base técnica</small></div></div><p>Participou de todas as etapas do projeto e teve maior atuação no planejamento técnico, na organização das atividades e na estrutura que sustentou o desenvolvimento.</p><ul><li>Definiu requisitos não funcionais e o fluxo do responsável por atletas menores.</li><li>Criou cronograma, organizou tarefas no PrumoBoard e apoiou a divisão do trabalho.</li><li>Implementou a base em HTML, CSS e JavaScript, responsividade, hospedagem e configuração MySQL.</li></ul></article>
-          <article class="member-card reveal"><div class="member-head"><span>04</span><div><h3>Laura Flôr Rodrigues</h3><small>Pesquisa, comunicação e interfaces</small></div></div><p>Participou de todas as etapas do projeto, desenvolveu funcionalidades e teve maior atuação nas pesquisas, na comunicação visual e nas interfaces de acesso e da instituição.</p><ul><li>Criou e finalizou a marca MatchPoint e seus elementos gráficos.</li><li>Projetou acessos, cadastros, área da instituição, filtros, modais e mensagens de sistema.</li><li>Criou mensagens de erro e estados vazios para orientar os usuários nas interfaces.</li></ul></article>
-          <article class="member-card member-card-wide reveal"><div class="member-head"><span>05</span><div><h3>Marcelo Henrique Lima Razera Claudino</h3><small>Conceito, regras e validação</small></div></div><p>Participou de todas as etapas do projeto, desenvolveu funcionalidades e teve maior atuação na definição do conceito, das regras de negócio e da arquitetura de navegação.</p><ul><li>Estruturou o Match Score e seus critérios de elegibilidade e compatibilidade.</li><li>Desenvolveu telas do perfil do atleta e do portal administrativo.</li><li>Participou da identidade visual, documentação e testes funcionais e responsivos.</li></ul></article>
+        <div class="team-intro" data-reveal>
+          <span class="eyebrow">Como trabalhamos</span>
+          <p>Todos nós participamos de todas as etapas do MatchPoint: pesquisa, planejamento, criação das telas, ligação dos fluxos, desenvolvimento das funcionalidades, testes e documentação. Os cartões abaixo mostram apenas os pontos em que cada integrante teve maior participação, mas o projeto inteiro foi construído pelos cinco.</p>
+        </div>
+        <div class="member-grid rail" data-stagger data-label="Integrantes da equipe">
+          <article class="member-card" data-glow><div class="member-head"><span>01</span><div><h3>Renato José de Andrade Pereira</h3><small>Dados, integrações e funcionalidades</small></div></div><p>Participou de todas as etapas do projeto e teve maior atuação na estrutura dos dados e nas funcionalidades internas que conectam os diferentes perfis do sistema.</p><ul><li>Identificou as entidades, criou o DER, estruturou o banco de dados e inseriu dados de teste.</li><li>Implementou cadastro, login, sessões, perfis de acesso, oportunidades e candidaturas.</li><li>Desenvolveu avaliações, documentos, pareceres, notificações, denúncias, verificações e área administrativa.</li></ul></article>
+          <article class="member-card" data-glow><div class="member-head"><span>02</span><div><h3>Maria Eduarda Souza Paes</h3><small>Experiência, funcionalidades e integrações finais</small></div></div><p>Participou de todas as etapas do projeto e teve maior atuação na experiência visual, no desenvolvimento de funcionalidades e nas integrações finais que consolidaram os fluxos do aplicativo.</p><ul><li>Desenvolveu a identidade, os componentes e as telas de atleta, treinador, instituição e administração.</li><li>Implementou funcionalidades, conectou fluxos e realizou as integrações finais entre as interfaces e a lógica do app.</li><li>Construiu o protótipo navegável, desenvolveu o hotsite e colaborou nos testes, na documentação e na apresentação final.</li></ul></article>
+          <article class="member-card" data-glow><div class="member-head"><span>03</span><div><h3>Lucas Robson Pedroso de Carvalho</h3><small>Planejamento e base técnica</small></div></div><p>Participou de todas as etapas do projeto e teve maior atuação no planejamento técnico, na organização das atividades e na estrutura que sustentou o desenvolvimento.</p><ul><li>Definiu requisitos não funcionais e o fluxo do responsável por atletas menores.</li><li>Criou cronograma, organizou tarefas no PrumoBoard e apoiou a divisão do trabalho.</li><li>Criou a base em HTML, CSS e JavaScript, a responsividade, a hospedagem e a configuração do banco de dados.</li></ul></article>
+          <article class="member-card" data-glow><div class="member-head"><span>04</span><div><h3>Laura Flôr Rodrigues</h3><small>Pesquisa, comunicação e interfaces</small></div></div><p>Participou de todas as etapas do projeto, desenvolveu funcionalidades e teve maior atuação nas pesquisas, na comunicação visual e nas interfaces de acesso e da instituição.</p><ul><li>Criou e finalizou a marca MatchPoint e seus elementos gráficos.</li><li>Projetou acessos, cadastros, área da instituição, filtros, modais e mensagens de sistema.</li><li>Criou mensagens de erro, estados vazios e o site de divulgação do MatchPoint.</li></ul></article>
+          <article class="member-card" data-glow><div class="member-head"><span>05</span><div><h3>Marcelo Henrique Lima Razera Claudino</h3><small>Conceito, regras e validação</small></div></div><p>Participou de todas as etapas do projeto, desenvolveu funcionalidades e teve maior atuação na definição do conceito, das regras de negócio e da arquitetura de navegação.</p><ul><li>Estruturou o Match Score e seus critérios de elegibilidade e compatibilidade.</li><li>Desenvolveu telas do perfil do atleta e do portal administrativo.</li><li>Participou da identidade visual, documentação e testes funcionais e responsivos.</li></ul></article>
         </div>
       </div>
     </section>
 
+    <!-- 03 PROJETO -->
     <section class="project section" id="projeto" aria-labelledby="project-title">
-      <div class="container section-heading reveal">
-        <span class="section-number">03 / Problema e objetivos</span>
-        <div><span class="eyebrow"><i></i> Por que o MatchPoint?</span><h2 id="project-title">Talento não falta. <em>Falta conexão organizada.</em></h2></div>
-      </div>
-
-      <div class="container project-summary">
-        <article class="project-problem reveal"><span class="content-label">O desafio</span><h3>Oportunidades existem, mas nem sempre chegam a quem precisa.</h3><p>Atletas, treinadores e instituições ainda dependem de redes sociais, indicações e contatos pessoais para encontrar e divulgar oportunidades.</p></article>
-        <article class="project-objective reveal"><span class="content-label">Objetivo do projeto</span><h3>Organizar essa conexão em uma jornada clara.</h3><p>O MatchPoint reúne perfis, oportunidades, candidaturas, avaliações e registros de apoio em um único fluxo.</p></article>
-      </div>
-      <div class="container project-focus reveal"><span>Prioridade da primeira entrega</span><p>Perfis confiáveis, oportunidades bem descritas e acompanhamento claro de cada candidatura.</p></div>
-    </section>
-
-    <section class="solution section dark-section" id="solucao" aria-labelledby="solution-title">
-      <div class="container section-heading reveal">
-        <span class="section-number light-number">04 / O que projetamos</span>
-        <div><span class="eyebrow light"><i></i> Ecossistema MatchPoint</span><h2 id="solution-title">Perfis bem definidos. <em>Jornadas conectadas.</em></h2></div>
-      </div>
-
-      <div class="container role-grid mobile-carousel" data-carousel-label="Perfis do ecossistema MatchPoint">
-        <article class="role-card reveal"><span>01</span><i class="fa-solid fa-person-running" aria-hidden="true"></i><h3>Atleta</h3><p>Constrói o perfil esportivo, encontra oportunidades e acompanha candidaturas.</p></article>
-        <article class="role-card reveal"><span>02</span><i class="fa-solid fa-people-roof" aria-hidden="true"></i><h3>Responsável</h3><p>Administra as ações do atleta menor diretamente pela conta vinculada.</p></article>
-        <article class="role-card reveal"><span>03</span><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><h3>Treinador</h3><p>Publica oportunidades técnicas e registra avaliações solicitadas.</p></article>
-        <article class="role-card reveal"><span>04</span><i class="fa-solid fa-building-columns" aria-hidden="true"></i><h3>Instituição</h3><p>Oferece apoio, analisa candidatos, decide e registra o impacto.</p></article>
-        <article class="role-card reveal"><span>05</span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h3>Administrador</h3><p>Verifica cadastros, modera o sistema e audita regras e cálculos.</p></article>
-      </div>
-
-      <div class="container core-flow reveal">
-        <div><span class="content-label light-label">Fluxo principal</span><h3>Da oportunidade ao acompanhamento.</h3></div>
-        <ol><li><b>01</b><span>Oportunidade publicada</span></li><li><b>02</b><span>Perfil compatível</span></li><li><b>03</b><span>Candidatura enviada</span></li><li><b>04</b><span>Avaliação humana</span></li><li><b>05</b><span>Decisão acompanhada</span></li></ol>
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number" data-reveal="fade">03</span>
+          <div><span class="eyebrow" data-reveal>Por que o MatchPoint?</span><h2 id="project-title" data-split>Talento não falta. <em>Falta conexão organizada.</em></h2></div>
+        </div>
+        <div class="project-summary">
+          <article class="project-problem" data-reveal="left"><span class="card-kicker">O desafio</span><h3>Oportunidades existem, mas nem sempre chegam a quem precisa.</h3><p>Atletas, treinadores e instituições ainda dependem de redes sociais, indicações e contatos pessoais para encontrar e divulgar oportunidades.</p></article>
+          <span class="project-arrow" aria-hidden="true" data-reveal="scale" style="--d:200ms"><span class="ball"></span></span>
+          <article class="project-objective" data-reveal="right" style="--d:120ms"><span class="card-kicker">Objetivo do projeto</span><h3>Organizar essa conexão em uma jornada clara.</h3><p>O MatchPoint reúne perfis, oportunidades, candidaturas, avaliações e registros de apoio em um único fluxo.</p></article>
+        </div>
+        <div class="project-focus" data-reveal><span>Prioridade da primeira entrega</span><p>Perfis confiáveis, oportunidades bem descritas e acompanhamento claro de cada candidatura.</p></div>
       </div>
     </section>
 
+    <!-- SOLUÇÃO -->
+    <section class="solution section on-dark" id="solucao" aria-labelledby="solution-title">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number" data-reveal="fade"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+          <div><span class="eyebrow" data-reveal>Ecossistema MatchPoint · o que projetamos</span><h2 id="solution-title" data-split>Perfis bem definidos. <em>Jornadas conectadas.</em></h2></div>
+        </div>
+        <div class="role-grid rail" data-stagger data-label="Perfis do ecossistema MatchPoint">
+          <article class="role-card" data-glow><span>01</span><i class="fa-solid fa-person-running" aria-hidden="true"></i><h3>Atleta</h3><p>Constrói o perfil esportivo, encontra oportunidades e acompanha candidaturas.</p></article>
+          <article class="role-card" data-glow><span>02</span><i class="fa-solid fa-people-roof" aria-hidden="true"></i><h3>Responsável</h3><p>Administra as ações do atleta menor diretamente pela conta vinculada.</p></article>
+          <article class="role-card" data-glow><span>03</span><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><h3>Treinador</h3><p>Publica oportunidades técnicas e registra avaliações solicitadas.</p></article>
+          <article class="role-card" data-glow><span>04</span><i class="fa-solid fa-building-columns" aria-hidden="true"></i><h3>Instituição</h3><p>Oferece apoio, analisa candidatos, decide e registra o impacto.</p></article>
+          <article class="role-card" data-glow><span>05</span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h3>Administrador</h3><p>Verifica cadastros, modera o sistema e audita regras e cálculos.</p></article>
+        </div>
+        <div class="core-flow" data-progress="enter">
+          <div class="core-flow-head" data-reveal><span class="eyebrow">Fluxo principal</span><h3>Da oportunidade ao acompanhamento.</h3></div>
+          <ol class="flow">
+            <li class="flow-track" aria-hidden="true"><i></i><span class="ball"></span></li>
+            <li><b>01</b><span>Oportunidade publicada</span></li>
+            <li><b>02</b><span>Perfil compatível</span></li>
+            <li><b>03</b><span>Candidatura enviada</span></li>
+            <li><b>04</b><span>Avaliação humana</span></li>
+            <li><b>05</b><span>Decisão acompanhada</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 PROCESSO -->
     <section class="process section" id="processo" aria-labelledby="process-title">
-      <div class="container section-heading reveal">
-        <span class="section-number">05 / Como trabalhamos</span>
-        <div><span class="eyebrow"><i></i> Nosso processo na prática</span><h2 id="process-title">Não começamos pelas telas. <em>Começamos entendendo o problema.</em></h2></div>
-      </div>
-      <ol class="container process-list mobile-carousel" data-carousel-label="Etapas do processo de desenvolvimento">
-        <li class="reveal"><span>01</span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><div><small>Pesquisar</small><h3>Contexto e referências</h3><p>Estudamos o público e soluções semelhantes para delimitar um problema que coubesse no projeto.</p></div></li>
-        <li class="reveal"><span>02</span><i class="fa-solid fa-list-check" aria-hidden="true"></i><div><small>Documentar</small><h3>Requisitos e regras</h3><p>Registramos objetivos, perfis, critérios, responsabilidades, restrições e requisitos funcionais e não funcionais.</p></div></li>
-        <li class="reveal"><span>03</span><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><div><small>Arquitetar</small><h3>Dados e jornadas</h3><p>Modelamos entidades no DER e conectamos fluxos de atleta, responsável, treinador, instituição e administrador.</p></div></li>
-        <li class="reveal"><span>04</span><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i><div><small>Prototipar</small><h3>Identidade e Figma</h3><p>Criamos a marca, o sistema visual, os componentes e um protótipo navegável com estados e mensagens.</p></div></li>
-        <li class="reveal"><span>05</span><i class="fa-solid fa-code" aria-hidden="true"></i><div><small>Desenvolver</small><h3>Interface e lógica</h3><p>Construímos a estrutura web responsiva e as interações, integrando regras, perfis e dados de teste.</p></div></li>
-        <li class="reveal"><span>06</span><i class="fa-solid fa-circle-check" aria-hidden="true"></i><div><small>Revisar</small><h3>Testes e entrega</h3><p>Testamos fluxos e responsividade, corrigimos inconsistências e consolidamos decisões no Word e nos slides.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="app-evidence section dark-section" id="telas" aria-labelledby="screens-title">
-      <div class="container section-heading reveal"><span class="section-number light-number">06 / Produto desenvolvido</span><div><span class="eyebrow light"><i></i> Evidências do aplicativo</span><h2 id="screens-title">Da identidade aos fluxos. <em>O MatchPoint em telas.</em></h2><p>As interfaces demonstram a entrada na plataforma, a seleção de perfil, os cadastros e o acompanhamento da jornada do atleta.</p></div></div>
-      <div class="container screen-gallery mobile-carousel" data-carousel-label="Telas desenvolvidas para o aplicativo MatchPoint" data-carousel-infinite="true" data-carousel-autoplay="true">
-        <figure class="screen-card reveal"><img src="assets/app/01-boas-vindas-nitido.png" alt="Tela de boas-vindas do MatchPoint" loading="lazy"><figcaption><b>Boas-vindas</b><span>Entrada na experiência</span></figcaption></figure>
-        <figure class="screen-card reveal"><img src="assets/app/02-login-nitido.png" alt="Tela de login do MatchPoint" loading="lazy"><figcaption><b>Login</b><span>Acesso seguro à plataforma</span></figcaption></figure>
-        <figure class="screen-card reveal"><img src="assets/app/03-selecao-perfil-nitido.png" alt="Seleção de perfil no MatchPoint" loading="lazy"><figcaption><b>Perfis</b><span>Jornadas personalizadas</span></figcaption></figure>
-        <figure class="screen-card reveal"><img src="assets/app/04-cadastro-responsavel-nitido.png" alt="Cadastro de responsável no MatchPoint" loading="lazy"><figcaption><b>Responsável</b><span>Vínculo e acompanhamento</span></figcaption></figure>
-        <figure class="screen-card reveal"><img src="assets/app/05-cadastro-treinador-nitido.png" alt="Cadastro de treinador no MatchPoint" loading="lazy"><figcaption><b>Treinador</b><span>Cadastro por perfil</span></figcaption></figure>
-        <figure class="screen-card reveal"><img src="assets/app/03-painel-atleta.png" alt="Painel principal do atleta" loading="lazy"><figcaption><b>Painel do atleta</b><span>Desempenho e oportunidades</span></figcaption></figure>
-        <figure class="screen-card reveal"><img src="assets/app/01-notificacoes.png" alt="Central de notificações" loading="lazy"><figcaption><b>Notificações</b><span>Acompanhamento contínuo</span></figcaption></figure>
-        <figure class="screen-card reveal"><img src="assets/app/02-mulheres-no-esporte.png" alt="Conteúdo Mulheres no Esporte no MatchPoint" loading="lazy"><figcaption><b>Mulheres no esporte</b><span>Conteúdo, referências e incentivo</span></figcaption></figure>
+      <div class="container process-layout">
+        <div class="process-intro">
+          <div class="chapter-head chapter-head-stack">
+            <span class="chapter-number" data-reveal="fade">04</span>
+            <div><span class="eyebrow" data-reveal>Nosso processo na prática</span><h2 id="process-title" data-split>Não começamos pelas telas. <em>Começamos entendendo o problema.</em></h2></div>
+          </div>
+        </div>
+        <ol class="timeline" data-progress="fill">
+          <li class="timeline-line" aria-hidden="true"><i></i><span class="ball"></span></li>
+          <li class="step" data-reveal="left"><span class="step-dot"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div><small>01 · Pesquisar</small><h3>Contexto e referências</h3><p>Estudamos o público e soluções semelhantes para delimitar um problema que coubesse no projeto.</p></div></li>
+          <li class="step" data-reveal="left"><span class="step-dot"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span><div><small>02 · Documentar</small><h3>Requisitos e regras</h3><p>Registramos objetivos, perfis, critérios, responsabilidades, restrições e requisitos funcionais e não funcionais.</p></div></li>
+          <li class="step" data-reveal="left"><span class="step-dot"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span><div><small>03 · Arquitetar</small><h3>Dados e jornadas</h3><p>Modelamos entidades no DER e conectamos fluxos de atleta, responsável, treinador, instituição e administrador.</p></div></li>
+          <li class="step" data-reveal="left"><span class="step-dot"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span><div><small>04 · Prototipar</small><h3>Identidade e Figma</h3><p>Criamos a marca, o sistema visual, os componentes e um protótipo navegável com estados e mensagens.</p></div></li>
+          <li class="step" data-reveal="left"><span class="step-dot"><i class="fa-solid fa-code" aria-hidden="true"></i></span><div><small>05 · Desenvolver</small><h3>Interface e lógica</h3><p>Construímos a parte web em HTML, CSS e JavaScript e o app em React Native, com Firebase Authentication e Cloud Firestore.</p></div></li>
+          <li class="step" data-reveal="left"><span class="step-dot"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><div><small>06 · Revisar</small><h3>Testes e entrega</h3><p>Testamos fluxos e responsividade, corrigimos inconsistências e registramos as decisões na documentação final.</p></div></li>
+        </ol>
       </div>
     </section>
 
+    <!-- 05 TELAS -->
+    <section class="screens section on-dark" id="telas" data-progress aria-labelledby="screens-title">
+      <div class="container">
+        <div class="chapter-head chapter-head-split">
+          <div class="chapter-head-main"><span class="chapter-number" data-reveal="fade">05</span>
+            <div><span class="eyebrow" data-reveal>Evidências do aplicativo</span><h2 id="screens-title" data-split>Da identidade aos fluxos. <em>O MatchPoint em telas.</em></h2></div></div>
+          <p class="lead" data-reveal style="--d:200ms">As interfaces demonstram a entrada na plataforma, a seleção de perfil, os cadastros e o acompanhamento da jornada do atleta.</p>
+        </div>
+      </div>
+      <div class="screen-viewport">
+        <div class="screen-gallery rail" data-stagger data-label="Telas desenvolvidas para o aplicativo MatchPoint">
+          <figure class="screen-card"><img src="assets/app/01-boas-vindas-nitido.webp" alt="Tela de boas-vindas do MatchPoint" width="595" height="1180" loading="lazy" decoding="async"><figcaption><b>Boas-vindas</b><span>Entrada na experiência</span></figcaption></figure>
+          <figure class="screen-card"><img src="assets/app/02-login-nitido.webp" alt="Tela de login do MatchPoint" width="595" height="1180" loading="lazy" decoding="async"><figcaption><b>Login</b><span>Acesso seguro à plataforma</span></figcaption></figure>
+          <figure class="screen-card"><img src="assets/app/03-selecao-perfil-nitido.webp" alt="Seleção de perfil no MatchPoint" width="595" height="1180" loading="lazy" decoding="async"><figcaption><b>Perfis</b><span>Jornadas personalizadas</span></figcaption></figure>
+          <figure class="screen-card"><img src="assets/app/04-cadastro-responsavel-nitido.webp" alt="Cadastro de responsável no MatchPoint" width="595" height="1180" loading="lazy" decoding="async"><figcaption><b>Responsável</b><span>Vínculo e acompanhamento</span></figcaption></figure>
+          <figure class="screen-card"><img src="assets/app/05-cadastro-treinador-nitido.webp" alt="Cadastro de treinador no MatchPoint" width="595" height="1180" loading="lazy" decoding="async"><figcaption><b>Treinador</b><span>Cadastro por perfil</span></figcaption></figure>
+          <figure class="screen-card"><img src="assets/app/03-painel-atleta.webp" alt="Painel principal do atleta" width="595" height="1180" loading="lazy" decoding="async"><figcaption><b>Painel do atleta</b><span>Desempenho e oportunidades</span></figcaption></figure>
+          <figure class="screen-card"><img src="assets/app/01-notificacoes.webp" alt="Central de notificações" width="595" height="1180" loading="lazy" decoding="async"><figcaption><b>Notificações</b><span>Acompanhamento contínuo</span></figcaption></figure>
+          <figure class="screen-card"><img src="assets/app/02-mulheres-no-esporte.webp" alt="Conteúdo Mulheres no Esporte no MatchPoint" width="595" height="1180" loading="lazy" decoding="async"><figcaption><b>Mulheres no esporte</b><span>Conteúdo, referências e incentivo</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 VIABILIDADE -->
     <section class="viability section" id="viabilidade" aria-labelledby="viability-title">
-      <div class="container section-heading reveal"><span class="section-number">07 / Viabilidade econômica</span><div><span class="eyebrow"><i></i> Como o projeto pode se sustentar</span><h2 id="viability-title">Gratuito para o usuário. <em>Planejado para operar com responsabilidade.</em></h2><p>O estudo transforma a proposta em um cenário financeiro: quanto custaria desenvolver profissionalmente, manter uma estrutura anual e quais hipóteses ainda precisam ser validadas.</p></div></div>
-      <div class="container viability-explainer reveal"><div><span>O que estes números são</span><p>Estimativas acadêmicas para avaliar a viabilidade do produto.</p></div><div><span>O que eles não são</span><p>Não representam gastos já realizados, preço do aplicativo ou receita comprovada.</p></div><div><span>Decisão de produto</span><p>O acesso de atletas, treinadores e instituições foi planejado como gratuito.</p></div></div>
-      <div class="container viability-grid"><article class="viability-main reveal"><span>01 · Construção do produto</span><strong>R$ 144.455,78</strong><h3>Investimento inicial estimado</h3><p>Valoração hipotética do trabalho necessário para desenvolver o produto em um cenário profissional.</p></article><article class="viability-stat reveal"><span>02 · Estrutura anual</span><strong>R$ 73.524,27</strong><p>Cenário estimado para manter a operação durante doze meses.</p></article><article class="viability-stat reveal"><span>03 · Referência mensal</span><strong>R$ 6.127,02</strong><p>Equivalente médio mensal da operação anual estimada.</p></article><article class="viability-note reveal"><div class="viability-note-head"><span>Hipótese de sustentabilidade</span><h3>Uma possibilidade estudada. <em>Não uma decisão pronta.</em></h3><p>A receita futura poderia vir de instituições sobre apoios concretizados, preservando o acesso gratuito dos usuários.</p></div><div class="viability-path" aria-label="Etapas necessárias antes de definir a monetização"><span class="path-runner" aria-hidden="true"></span><div><b>01</b><strong>Hipótese</strong><small>Taxa institucional</small></div><div><b>02</b><strong>Validar</strong><small>Jurídico, LGPD e tributos</small></div><div><b>03</b><strong>Testar</strong><small>Dados e adesão reais</small></div><div><b>04</b><strong>Decidir</strong><small>Percentual e regras</small></div></div><a class="text-link" href="assets/documentos/Resumo_Viabilidade_Economica_MatchPoint.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Abrir estudo de viabilidade <span>↗</span></a></article></div>
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number" data-reveal="fade">06</span>
+          <div><span class="eyebrow" data-reveal>Como o projeto pode se sustentar</span><h2 id="viability-title" data-split>Gratuito para o usuário. <em>Planejado com responsabilidade.</em></h2>
+            <p class="lead" data-reveal style="--d:200ms">O estudo transforma a proposta em um cenário financeiro: quanto custaria desenvolver profissionalmente, manter uma estrutura anual e quais hipóteses ainda precisam ser validadas.</p></div>
+        </div>
+        <div class="viability-explainer" data-stagger>
+          <div><span>O que estes números são</span><p>Estimativas acadêmicas para avaliar a viabilidade do produto.</p></div>
+          <div><span>O que eles não são</span><p>Não representam gastos já realizados, preço do aplicativo ou receita comprovada.</p></div>
+          <div><span>Decisão de produto</span><p>O acesso de atletas, treinadores e instituições foi planejado como gratuito.</p></div>
+        </div>
+        <div class="viability-grid">
+          <article class="viability-main on-dark" data-reveal="scale"><span class="v-kicker">01 · Construção do produto</span><strong>R$ <span data-count="144455.78" data-format="brl">144.455,78</span></strong><h3>Investimento inicial estimado</h3><p>Valoração hipotética do trabalho necessário para desenvolver o produto em um cenário profissional.</p></article>
+          <article class="viability-stat" data-reveal style="--d:120ms"><span class="v-kicker">02 · Estrutura anual</span><strong>R$ <span data-count="73524.27" data-format="brl">73.524,27</span></strong><p>Cenário estimado para manter a operação durante doze meses.</p></article>
+          <article class="viability-stat" data-reveal style="--d:240ms"><span class="v-kicker">03 · Referência mensal</span><strong>R$ <span data-count="6127.02" data-format="brl">6.127,02</span></strong><p>Equivalente médio mensal da operação anual estimada.</p></article>
+          <article class="viability-note" data-reveal data-progress="enter">
+            <div class="viability-note-head"><span class="v-kicker">Hipótese de sustentabilidade</span><h3>Uma possibilidade estudada. <em>Não uma decisão pronta.</em></h3><p>A receita futura poderia vir de instituições sobre apoios concretizados, preservando o acesso gratuito dos usuários.</p></div>
+            <ol class="viability-path" aria-label="Etapas necessárias antes de definir a monetização">
+              <li class="path-track" aria-hidden="true"><i></i><span class="ball"></span></li>
+              <li><b>01</b><strong>Hipótese</strong><small>Taxa institucional</small></li>
+              <li><b>02</b><strong>Validar</strong><small>Jurídico, LGPD e tributos</small></li>
+              <li><b>03</b><strong>Testar</strong><small>Dados e adesão reais</small></li>
+              <li><b>04</b><strong>Decidir</strong><small>Percentual e regras</small></li>
+            </ol>
+            <a class="text-link" href="assets/documentos/Resumo_Viabilidade_Economica_MatchPoint.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Abrir estudo de viabilidade <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="advisors section dark-section" id="orientadores" aria-labelledby="advisors-title"><div class="container advisors-layout"><div class="reveal"><span class="section-number light-number">08 / Orientação</span><span class="eyebrow light"><i></i> Quem guiou o projeto</span><h2 id="advisors-title">Conhecimento que <em>orientou cada etapa.</em></h2></div><div class="advisor-list"><article class="reveal"><span>01</span><div><h3>Prof. Juliana Vieira de Carvalho Tatin Vlatkovic</h3><p>Professora orientadora · Desenvolvimento de Sistemas</p></div></article><article class="reveal"><span>02</span><div><h3>Prof. Washington Paiva</h3><p>Professor orientador · Desenvolvimento de Sistemas</p></div></article><div class="school-signature reveal"><b>SENAI — Luis Eulálio de Bueno Vidigal Filho</b><span>Turma TDS2 · Trabalho de Conclusão de Curso</span></div></div></div></section>
+    <!-- ORIENTAÇÃO -->
+    <section class="advisors section on-dark" id="orientadores" aria-labelledby="advisors-title">
+      <div class="container advisors-layout">
+        <div>
+          <span class="eyebrow" data-reveal>Orientação · quem guiou o projeto</span>
+          <h2 id="advisors-title" data-split>Conhecimento que <em>orientou cada etapa.</em></h2>
+        </div>
+        <div class="advisor-list" data-stagger>
+          <article><span>01</span><div><h3>Profª. Juliana Vieira de Carvalho Tatin Vlatkovic</h3><p>Professora orientadora · Desenvolvimento de Sistemas</p></div></article>
+          <article><span>02</span><div><h3>Prof. Washington Silvestre de Paiva</h3><p>Professor orientador · Desenvolvimento de Sistemas</p></div></article>
+          <div class="school-signature"><b>Escola SENAI Luis Eulálio de Bueno Vidigal Filho</b><span>Suzano, SP · Turma TDS2 · Trabalho de Conclusão de Curso</span></div>
+        </div>
+      </div>
+    </section>
 
+    <!-- AGRADECIMENTO (layout original, a pedido) -->
     <section class="closing" aria-labelledby="closing-title">
-      <div class="container closing-content reveal">
-        <div class="thanks-panel">
-          <span class="eyebrow"><i></i> 09 / Nosso agradecimento</span>
+      <div class="container closing-content">
+        <div class="thanks-panel" data-reveal>
+          <span class="eyebrow">Nosso agradecimento</span>
           <h2 id="closing-title">A quem caminhou <em>ao nosso lado.</em></h2>
           <div class="thanks-copy">
             <p>Agradecemos de coração à professora Juliana e ao professor Washington por esses dois anos maravilhosos, repletos de aprendizados, experiências e momentos que fizeram parte da nossa trajetória.</p>
@@ -200,50 +321,61 @@
             <p>Foi muito especial poder contar com vocês nessa etapa tão importante das nossas vidas. Levaremos conosco tudo o que aprendemos e, principalmente, a gratidão por terem feito parte dessa história.</p>
           </div>
         </div>
-        <figure class="thanks-image" aria-hidden="true"><img src="assets/agradecimento-tenis.png" alt="" width="1349" height="1157" loading="lazy"></figure>
+        <figure class="thanks-image" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/agradecimento-tenis-960.webp">
+            <img src="assets/agradecimento-tenis.webp" alt="" width="1368" height="1149" loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
     </section>
 
-    <section class="document section dark-section" id="documento" aria-labelledby="document-title">
+    <!-- 07 DOCUMENTO -->
+    <section class="document section on-dark" id="documento" aria-labelledby="document-title">
+      <div class="document-glow" aria-hidden="true" data-speed="-0.12"></div>
       <div class="container document-layout">
-        <div class="document-copy reveal">
-          <span class="section-number light-number">10 / Memória do projeto</span>
-          <span class="eyebrow light"><i></i> O trabalho completo, além deste site</span>
-          <h2 id="document-title">Nossa documentação. <em>Decisões registradas.</em></h2>
-          <p>O documento final do TCC e o APK ainda estão em preparação. Até a entrega definitiva, disponibilizamos o resumo de viabilidade econômica e mantemos estes estados claramente identificados.</p>
-          <div class="document-actions"><a class="button document-button" href="assets/documentos/Resumo_Viabilidade_Economica_MatchPoint.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Baixar viabilidade <span aria-hidden="true">↗</span></a><span class="pending-download"><i class="fa-solid fa-file-lines"></i><b>PDF final do TCC</b><small>Em preparação</small></span><span class="pending-download"><i class="fa-brands fa-android"></i><b>APK Android</b><small>Em preparação</small></span></div>
+        <div class="document-copy">
+          <span class="eyebrow" data-reveal>Memória do projeto · o trabalho completo</span>
+          <h2 id="document-title" data-split>Nossa documentação. <em>Decisões registradas.</em></h2>
+          <p class="lead" data-reveal style="--d:200ms">A documentação final reúne, em 123 páginas, a pesquisa, os requisitos, os protótipos, a arquitetura, a viabilidade econômica e a conclusão do projeto.</p>
+        </div>
+        <div class="document-actions" data-stagger style="--d:200ms">
+          <a class="doc-card doc-ready" href="/docs/matchpoint-documentacao-tcc-2026.pdf" download="MatchPoint-Documentacao-TCC-2026.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span><b>Documentação final do TCC</b><small>PDF · 123 páginas · baixar</small></span><em aria-hidden="true"><i class="fa-solid fa-download"></i></em></a>
+          <a class="doc-card doc-link" href="assets/documentos/Resumo_Viabilidade_Economica_MatchPoint.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span><b>Resumo da viabilidade econômica</b><small>PDF · abre em nova aba</small></span><em aria-hidden="true">↗</em></a>
+          <a class="doc-card doc-ready" href="/download/MatchPoint.apk" download="MatchPoint.apk"><i class="fa-brands fa-android" aria-hidden="true"></i><span><b>APK Android</b><small>Versão final · cerca de 96 MB · baixar</small></span><em aria-hidden="true"><i class="fa-solid fa-download"></i></em></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <span class="footer-word" aria-hidden="true">Match Point</span>
     <div class="container footer-main">
       <div class="footer-brand">
-        <a class="site-logo footer-logo" href="#inicio" aria-label="MatchPoint TCC, voltar ao início"><img src="assets/logoCompleta.png" alt="" width="300" height="211"></a>
-        <p>Um Trabalho de Conclusão de Curso criado por cinco estudantes de Desenvolvimento de Sistemas, da pesquisa inicial à apresentação final.</p>
-        <div class="footer-socials" aria-label="Redes sociais do MatchPoint">
+        <a href="#inicio" aria-label="MatchPoint TCC, voltar ao início"><img src="assets/logoCompleta.webp" alt="" width="300" height="211" loading="lazy"></a>
+        <p>Trabalho de Conclusão de Curso de cinco estudantes do Técnico em Desenvolvimento de Sistemas do SENAI de Suzano (SP).</p>
+        <div class="socials" aria-label="Redes sociais do MatchPoint">
           <a href="https://www.instagram.com/matchpoint.app/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do MatchPoint"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
           <a href="https://www.linkedin.com/company/matchpoint-app/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn do MatchPoint"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
           <a href="https://www.youtube.com/@matchpointapp" target="_blank" rel="noopener noreferrer" aria-label="YouTube do MatchPoint"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
         </div>
       </div>
-      <nav class="footer-column" aria-label="Navegação institucional">
+      <nav class="footer-col" aria-label="Navegação institucional">
         <strong>Explorar</strong>
         <a href="#visao-geral">Nossa motivação</a><a href="#projeto">O projeto</a><a href="#equipe">Quem fez</a><a href="#telas">Telas do app</a><a href="#orientadores">Orientadores</a>
       </nav>
-      <nav class="footer-column" aria-label="Materiais do projeto">
+      <nav class="footer-col" aria-label="Materiais do projeto">
         <strong>Materiais</strong>
-        <a href="../index.html">Landing page</a><a href="assets/documentos/Resumo_Viabilidade_Economica_MatchPoint.pdf" target="_blank" rel="noopener">Viabilidade econômica</a><a href="#solucao">Solução proposta</a><a href="#processo">Processo</a><a href="#documento">Status das entregas</a>
+        <a href="../">Landing page</a><a href="/docs/matchpoint-documentacao-tcc-2026.pdf" download="MatchPoint-Documentacao-TCC-2026.pdf">Documentação do TCC (PDF)</a><a href="assets/documentos/Resumo_Viabilidade_Economica_MatchPoint.pdf" target="_blank" rel="noopener">Viabilidade econômica</a><a href="#solucao">Solução proposta</a><a href="#processo">Processo</a><a href="#documento">Status das entregas</a>
       </nav>
-      <address class="footer-column footer-contact">
+      <address class="footer-col">
         <strong>Contato</strong>
         <a href="mailto:matchpoint@gmail.com.br">matchpoint@gmail.com.br</a>
         <span>Desenvolvimento de Sistemas · TDS2</span>
         <span>Trabalho de Conclusão de Curso</span>
       </address>
     </div>
-    <div class="container footer-bottom"><span>© <b id="year">2026</b> MatchPoint · Projeto acadêmico</span><span>Laura Flôr · Lucas Robson · Marcelo Claudino · Maria Paes · Renato José</span></div>
+    <div class="container footer-bottom"><span>© <span data-year>2026</span> MatchPoint · Projeto acadêmico</span><span>Laura Flôr · Lucas Robson · Marcelo Claudino · Maria Paes · Renato José</span></div>
   </footer>
 </body>
 </html>
